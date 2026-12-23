@@ -136,7 +136,7 @@ const $=id=>document.getElementById(id),root=document.documentElement,main=docum
 function setLang(l){root.dataset.l=root.lang=l;$('lang').textContent=l==='bn'?'English':'বাংলা';try{localStorage.setItem('lang',l)}catch(e){}tick()}
 $('lang').onclick=()=>setLang(root.dataset.l==='bn'?'en':'bn');
 main.inert=true;
-$('openBtn').onclick=()=>{$('door').classList.add('open');main.inert=false;setTimeout(()=>$('door').remove(),1400)};
+$('openBtn').onclick=()=>{music();$('door').classList.add('open');main.inert=false;setTimeout(()=>$('door').remove(),1400)};
 function tick(){
  const now=Date.now(),t=Date.parse('2027-01-29T18:24:00+05:30'),end=Date.parse('2027-01-30T00:00:00+05:30'),bn=root.dataset.l==='bn';
  let d=t-now;
@@ -158,6 +158,22 @@ const s=document.documentElement.style;
 s.setProperty('--man',u(man,'-150 -150 300 300'));
 s.setProperty('--border',u(bloom+"<circle cx='-22' r='2'/><circle cx='22' r='2'/>",'-22 -22 44 44'));
 s.setProperty('--dots',u("<g opacity='.18'>"+bloom+"</g>",'-40 -40 80 80'));})();
+const song=new Audio('music.mp3');
+song.loop=true;
+song.volume=0.5; // 0 is silent, 1 is full
+
+const mb=document.createElement('button');
+mb.className='btn';
+mb.style.cssText='position:fixed;right:10px;bottom:10px;z-index:6';
+document.body.append(mb);
+
+const label=()=>mb.textContent=song.paused?'▶ সানাই':'❚❚ সানাই';
+song.onplay=song.onpause=label;
+label();
+
+function music(){ song.play().catch(label); }
+mb.onclick=()=>song.paused?music():song.pause();
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) song.pause(); });
 </script>
 </body>
 </html>
