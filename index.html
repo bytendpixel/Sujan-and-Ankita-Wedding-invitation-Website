@@ -75,7 +75,6 @@ body{background-image:var(--dots);background-size:64px 64px}
  <a href="#invite"><span class="bn">আমন্ত্রণ</span><span class="en">Invitation</span></a>
  <a href="#venue"><span class="bn">স্থান</span><span class="en">Venue</span></a>
  <a href="#couple"><span class="bn">পাত্রী ও পাত্র</span><span class="en">Couple</span></a>
- <a href="#rsvp">RSVP</a>
  <button class="btn" id="lang">English</button>
 </nav>
 <main>
@@ -126,22 +125,9 @@ body{background-image:var(--dots);background-size:64px 64px}
  </div>
 </section>
 
-<section id="rsvp">
- <h2><span class="bn">আপনার উপস্থিতি আমাদের আনন্দ বাড়িয়ে দেবে</span><span class="en">Your presence will make our day special</span></h2>
- <form id="f">
-  <label><span class="bn">আপনার নাম</span><span class="en">Your full name</span><input id="n"></label>
-  <label><span class="bn">আসবেন কি?</span><span class="en">Will you attend?</span><select id="a"><option value="Yes, I will attend">হ্যাঁ / Yes, I will attend</option><option value="Sorry, I cannot attend">না / Sorry, I cannot attend</option></select></label>
-  <label><span class="bn">অতিথির সংখ্যা</span><span class="en">Number of guests</span><input id="g" type="number" min="1" max="20" value="1"></label>
-  <label><span class="bn">শুভেচ্ছা বার্তা (ঐচ্ছিক)</span><span class="en">Message (optional)</span><textarea id="m" rows="3"></textarea></label>
-  <a class="btn" id="send" target="_blank" rel="noopener" href="#rsvp"><span class="bn">হোয়াটসঅ্যাপে উত্তর পাঠান</span><span class="en">Send reply on WhatsApp</span></a>
-  <div id="warn" role="alert"></div>
- </form>
-</section>
-
 <section class="dark">
  <p><span class="bn">আপনাদের উপস্থিতি ও আশীর্বাদ আমাদের জীবনের এই বিশেষ মুহূর্তকে আরও সুন্দর করে তুলবে।</span><span class="en">Your presence and blessings will make our special day even more memorable.</span></p>
  <h2><span class="bn">অঙ্কিতা ♡ সুজন</span><span class="en">Ankita ♡ Sujan</span></h2>
- <a class="btn" target="_blank" rel="noopener" id="share"><span class="bn">আমন্ত্রণ শেয়ার করুন</span><span class="en">Share invitation</span></a>
 </section>
 </main>
 <script>
@@ -160,13 +146,6 @@ function tick(){
 let saved='bn';try{saved=localStorage.getItem('lang')||'bn'}catch(e){}
 setLang(saved);setInterval(tick,1000);
 $('copy').onclick=async()=>{const a='Rajlaxmi Palace, Banerjee Market, Kalasima Bazar, North 24 Parganas';try{await navigator.clipboard.writeText(a);$('copied').textContent='✓ Copied'}catch(e){$('copied').textContent=a}};
-$('send').onclick=e=>{
- const n=$('n').value.trim();
- if(!n){e.preventDefault();$('warn').textContent='নাম লিখুন / Please enter your name';$('n').focus();return}
- $('warn').textContent='হোয়াটসঅ্যাপে “Send” চাপুন / Press Send in WhatsApp to finish';
- $('send').href='https://wa.me/8537804766?text='+encodeURIComponent('RSVP: Ankita & Sujan\nName: '+n+'\n'+$('a').value+'\nGuests: '+($('a').selectedIndex?0:$('g').value)+'\n'+$('m').value);
-};
-$('f').onsubmit=e=>{e.preventDefault();$('send').click()};
 $('share').href='https://wa.me/?text='+encodeURIComponent('আপনাকে আমাদের শুভ বিবাহ অনুষ্ঠানে সাদর আমন্ত্রণ জানাচ্ছি!\nYou are cordially invited to celebrate our wedding!\nAnkita & Sujan\n29 January 2027, 6:24 PM, Rajlaxmi Palace\nhttps://maps.app.goo.gl/bv4AGDv454f6okN16');
 for(let i=0;i<8;i++){const p=document.createElement('span');p.className='petal';p.style.left=(i*13+3)+'%';p.style.animationDelay=(-i*2.3)+'s';document.body.append(p)}
 
