@@ -73,7 +73,6 @@ body{background-image:var(--dots);background-size:64px 64px}
 <nav>
  <a href="#home"><span class="bn">শুরু</span><span class="en">Home</span></a>
  <a href="#invite"><span class="bn">আমন্ত্রণ</span><span class="en">Invitation</span></a>
- <a href="#venue"><span class="bn">স্থান</span><span class="en">Venue</span></a>
  <a href="#couple"><span class="bn">পাত্র ও পাত্রী</span><span class="en">Couple</span></a>
  <button class="btn" id="lang">English</button>
 </nav>
@@ -113,19 +112,6 @@ body{background-image:var(--dots);background-size:64px 64px}
  <div id="count"></div>
 </section>
 
- <section id="venue">
- <h2><span class="bn">আপনাদের অপেক্ষায়</span><span class="en">We are waiting for you</span></h2>
- <div class="card">
-  <h3><span class="bn">রাজলক্ষ্মী প্যালেস</span><span class="en">Rajlaxmi Palace</span></h3>
-  <p><span class="bn">ব্যানার্জি মার্কেট, কলাসিমা বাজার, উত্তর ২৪ পরগনা</span><span class="en">Banerjee Market, Kalasima Bazar, North 24 Parganas</span></p>
-  <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/bv4AGDv454f6okN16"><span class="bn">পথনির্দেশ (গুগল ম্যাপ)</span><span class="en">Get directions</span></a>
-  <button class="btn" id="copy"><span class="bn">ঠিকানা কপি করুন</span><span class="en">Copy address</span></button>
-  <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sujan+%26+Ankita+Wedding&dates=20270129T125400Z/20270129T150400Z&location=Rajlaxmi+Palace,+Banerjee+Market,+Kalasima+Bazar,+North+24+Parganas&details=Wedding+lagna+6:24+PM+to+8:34+PM.+https://maps.app.goo.gl/bv4AGDv454f6okN16"><span class="bn">ক্যালেন্ডারে যোগ করুন</span><span class="en">Add to calendar</span></a>
-  <a class="btn" href="tel:+917687953719"><span class="bn">📞 ফোন করুন</span><span class="en">📞 Call</span></a>
-  <div id="copied" role="status"></div>
- </div>
-</section>
-
 <section class="dark">
  <p><span class="bn">আপনাদের উপস্থিতি ও আশীর্বাদ আমাদের জীবনের এই বিশেষ মুহূর্তকে আরও সুন্দর করে তুলবে।</span><span class="en">Your presence and blessings will make our special day even more memorable.</span></p>
  <h2><span class="bn">সুজন ♡ অঙ্কিতা</span><span class="en">Sujan ♡ Ankita</span></h2>
@@ -146,7 +132,7 @@ function tick(){
 }
 let saved='bn';try{saved=localStorage.getItem('lang')||'bn'}catch(e){}
 setLang(saved);setInterval(tick,1000);
-$('copy').onclick=async()=>{const a='Rajlaxmi Palace, Banerjee Market, Kalasima Bazar, North 24 Parganas';try{await navigator.clipboard.writeText(a);$('copied').textContent='✓ Copied'}catch(e){$('copied').textContent=a}};
+
 for(let i=0;i<8;i++){const p=document.createElement('span');p.className='petal';p.style.left=(i*13+3)+'%';p.style.animationDelay=(-i*2.3)+'s';document.body.append(p)}
 
 (()=>{const u=(s,v)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${v}' fill='none' stroke='#C6A15B' stroke-width='1.6'>${s}</svg>`)}")`;
